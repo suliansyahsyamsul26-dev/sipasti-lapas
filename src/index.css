@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-forest: #1B3B32;
+  --color-forest-soft: #264B41;
+  --color-lime-accent: #C6F432;
+  --color-lime-hover: #B6E424;
+  --color-surface: #F6F8F7;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-forest);
+  }
+}
+
+.card-soft {
+  background-color: #ffffff;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 24px rgba(27, 59, 50, 0.045);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

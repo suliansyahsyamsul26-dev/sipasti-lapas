@@ -1,0 +1,16 @@
+name: Supabase Keep-Alive SIPASTI
+
+on:
+  schedule:
+    - cron: '0 2 */3 * *' # Jalan otomatis setiap 3 hari sekali
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -fsS -H "apikey: ${{ secrets.VITE_SUPABASE_ANON_KEY }}" \
+               "${{ secrets.VITE_SUPABASE_URL }}/rest/v1/master_ruangan?select=kode_ruangan&limit=1" > /dev/null
+          echo "SIPASTI Supabase active."
