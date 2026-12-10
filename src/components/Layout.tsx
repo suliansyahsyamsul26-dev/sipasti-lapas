@@ -124,11 +124,15 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-[#F6F8F7] lg:flex">
       {/* Sidebar Desktop */}
-      <aside className="no-print hidden w-68 shrink-0 flex-col justify-between bg-[#1B3B32] p-6 text-white lg:flex">
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-[#1B3B32] p-5 text-white transition-transform lg:static lg:translate-x-0 ${
+         mobileMenu ? 'translate-x-0' : '-translate-x-full'
+        }`}
+        >
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#C6F432] font-extrabold text-[#1B3B32]">
-              SP
+              
             </div>
             <div>
               <p className="text-base font-bold tracking-tight">SIPASTI LAPAS</p>
@@ -136,7 +140,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <nav className="space-y-1.5">
+          <nav className="mt-8 flex-1 space-y-1.5 overflow-y-auto">
             {navItems.map((item) => {
               const active =
                 item.to === '/'
@@ -164,7 +168,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
         </div>
 
-        <div className="rounded-2xl bg-[#264B41] p-4">
+        <div className="mt-4 shrink-0 rounded-2xl bg-[#264B41] p-4">
           <p className="truncate text-sm font-bold">{profile?.nama_pegawai}</p>
           <p className="mt-0.5 text-xs text-[#C6F432]">{roleBadge[profile?.peran ?? '']}</p>
           {profile?.master_ruangan?.nama_ruangan && (
@@ -180,9 +184,9 @@ export function Layout({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Konten Utama */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex h-screen min-w-0 flex-1 flex-col overflow-hidden">
         {/* Topbar */}
-        <header className="no-print sticky top-0 z-30 flex items-center justify-between bg-[#F6F8F7]/90 px-4 py-4 backdrop-blur-md lg:px-8">
+        <header className="z-30 flex shrink-0 items-center justify-between bg-[#F6F8F7]/90 px-4 py-4 backdrop-blur sm:px-8">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenu(true)}
@@ -322,7 +326,8 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         )}
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 lg:px-8">{children}</main>
+        <main className="flex-1 overflow-y-auto px-4 pb-10 pt-2 sm:px-8">
+          {children}</main>
       </div>
     </div>
   );
