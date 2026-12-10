@@ -125,14 +125,14 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-[#F6F8F7] lg:flex">
       {/* Sidebar Desktop */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-[#1B3B32] p-5 text-white transition-transform lg:static lg:translate-x-0 ${
-         mobileMenu ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-40 flex h-screen w-64 shrink-0 flex-col justify-between bg-[#1B3B32] p-5 text-white transition-transform lg:static lg:translate-x-0 ${
+    mobileMenu ? 'translate-x-0' : '-translate-x-full'
+  }`}
         >
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#C6F432] font-extrabold text-[#1B3B32]">
-              
+              SP
             </div>
             <div>
               <p className="text-base font-bold tracking-tight">SIPASTI LAPAS</p>
@@ -168,7 +168,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
         </div>
 
-        <div className="mt-4 shrink-0 rounded-2xl bg-[#264B41] p-4">
+       <div className="mt-auto rounded-2xl bg-[#264B41] p-4">
           <p className="truncate text-sm font-bold">{profile?.nama_pegawai}</p>
           <p className="mt-0.5 text-xs text-[#C6F432]">{roleBadge[profile?.peran ?? '']}</p>
           {profile?.master_ruangan?.nama_ruangan && (
